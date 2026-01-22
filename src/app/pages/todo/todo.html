@@ -1,0 +1,69 @@
+<h2>Todo List ✅</h2>
+
+<p>
+  Total: <b>{{ totalTasks }}</b> |
+  Completed: <b>{{ completedTasks }}</b>
+</p>
+
+<!-- ✅ Search -->
+<input
+  type="text"
+  [(ngModel)]="searchText"
+  placeholder="Search task..."
+  class="search-box"
+/>
+
+<!-- ✅ Filters -->
+<div class="filter-box">
+  <button (click)="setFilter('all')">All</button>
+  <button (click)="setFilter('completed')">Completed</button>
+  <button (click)="setFilter('pending')">Pending</button>
+</div>
+
+<!-- Add Task -->
+<div class="todo-box">
+  <input
+    type="text"
+    [(ngModel)]="taskName"
+    placeholder="Enter your task..."
+  />
+  <button (click)="addTask()">Add</button>
+
+  <button (click)="clearAll()" [disabled]="tasks.length === 0">
+    Clear All
+  </button>
+</div>
+
+<!-- Task List -->
+<ul>
+  <li *ngFor="let task of filteredTasks; let i = index">
+    <!-- Edit Mode -->
+    <div *ngIf="editIndex === i" class="edit-box">
+      <input type="text" [(ngModel)]="editTaskName" />
+      <button (click)="saveEdit()">Save</button>
+      <button (click)="cancelEdit()">Cancel</button>
+    </div>
+
+    <!-- View Mode -->
+    <div *ngIf="editIndex !== i" class="view-box">
+      <span
+        (click)="toggleDone(i)"
+        [class.done]="task.done"
+        class="task-text"
+      >
+        {{ task.name }}
+      </span>
+
+      <button (click)="startEdit(i)">Edit</button>
+      <button (click)="deleteTask(i)" class="delete-btn">Delete</button>
+    </div>
+  </li>
+</ul>
+
+<p *ngIf="filteredTasks.length === 0">No tasks found.</p>
+
+
+
+
+
+
